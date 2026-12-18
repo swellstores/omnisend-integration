@@ -1,14 +1,12 @@
 {
   "$schema": "https://json.swell.store/setting.json",
   "label": "Omnisend",
-  "description": "Sync customers, products, orders, and carts with Omnisend for email and SMS marketing automation",
   "actions": [
     {
       "id": "test_connection",
       "label": "Test connection",
       "function": "test-connection",
-      "loading_label": "Testing…",
-      "hint": "Checks the API key with Omnisend"
+      "loading_label": "Testing…"
     }
   ],
   "fields": [
@@ -16,14 +14,14 @@
       "id": "api_key",
       "label": "API Key",
       "type": "secret",
-      "description": "In Omnisend, go to Store settings → API keys and create a key with access to Contacts, Products, Carts and Orders",
+      "description": "Omnisend → Store settings → API keys. Give the key access to Contacts, Products, Carts and Orders.",
       "required": true
     },
     {
       "id": "store_url",
       "label": "Store URL",
       "type": "short_text",
-      "description": "Your storefront URL (e.g. https://mystore.com) — used to build product and cart links sent to Omnisend",
+      "description": "Like https://mystore.com. Used for product and cart links in Omnisend.",
       "required": true
     },
     {
@@ -31,7 +29,6 @@
       "label": "Enable Integration",
       "type": "boolean",
       "ui": "toggle",
-      "description": "Activate real-time syncing of customers, products, orders, and carts to Omnisend",
       "default": false
     },
     {
@@ -39,7 +36,7 @@
       "label": "Use Display Locale",
       "type": "boolean",
       "ui": "toggle",
-      "description": "Fetch orders and carts in their display locale before syncing to Omnisend",
+      "description": "Product names and other localized fields in orders and carts follow the customer's language",
       "default": false
     }
   ]

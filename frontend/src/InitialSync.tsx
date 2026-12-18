@@ -89,7 +89,7 @@ export default function InitialSync() {
       </label>
     </fieldset>
 
-    <p className="sync-hint">Sync contacts and products before orders. These options apply to every sync and are locked while one is running.</p>
+    <p className="sync-hint">Sync contacts and products before orders.</p>
 
     <div className="sync-rows">
       {ENTITIES.map((entity) => <EntitySync
