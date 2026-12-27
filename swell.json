@@ -31,10 +31,10 @@
 			"image_src": "assets/images/3-setup.png"
 		},
 		{
-			"id": "switch-from-built-in",
-			"title": "Switch from the built-in integration",
-			"description": "Install the app and turn off the built-in integration in one step. The same records keep syncing.",
-			"image_src": "assets/images/4-switch-from-built-in.png"
+			"id": "stop-and-resume",
+			"title": "Stop any time, resume where you left off",
+			"description": "Each sync shows how many records were sent. While the page is open, Resume continues from the next batch.",
+			"image_src": "assets/images/4-stop-and-resume.png"
 		}
 	],
 	"frontend": {

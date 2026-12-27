@@ -9,6 +9,4 @@ Connect your Omnisend account with an API key and your store URL, then send your
 - **Your existing data.** The Omnisend sync page sends contacts, products and orders in batches: all of them, or only those created since a date. Follow the progress of each, and stop or resume at any time.
 - **Your customers' language.** Optionally, carts and orders are sent in the language the customer shopped in.
 
-**Replaces the built-in integration.** The app syncs the same records as Swell's built-in Omnisend integration. If the built-in integration is on when you install the app, Swell offers to turn it off so nothing is sent twice.
-
 Setup takes a few minutes. In Omnisend, go to Store settings → API keys and create a key. Paste it and your store URL in the app settings and turn on Enable Integration. Then open Omnisend sync in your dashboard menu and sync contacts, products and then orders.
