@@ -13,28 +13,28 @@
 	],
 	"images": [
 		{
+			"id": "cover",
+			"title": "Omnisend for Swell",
+			"description": "Run your abandoned cart and order emails in Omnisend on your store's live data.",
+			"image_src": "assets/images/1-cover.png"
+		},
+		{
+			"id": "how-it-works",
+			"title": "Sign-ups, carts and orders in Omnisend",
+			"description": "Customers' sign-ups, carts and orders are sent to Omnisend as they come in, ready for your automations.",
+			"image_src": "assets/images/2-how-it-works.png"
+		},
+		{
 			"id": "initial-sync",
-			"title": "Your store, ready in Omnisend",
-			"description": "Send existing contacts, products and orders from the Omnisend sync page in your sidebar, and follow each sync.",
-			"image_src": "assets/images/1-initial-sync.png"
+			"title": "Bring in contacts, products and orders",
+			"description": "Send your existing contacts, products and orders from the Omnisend sync page, and follow the progress of each.",
+			"image_src": "assets/images/3-initial-sync.png"
 		},
 		{
-			"id": "realtime-sync",
-			"title": "Store changes sync on their own",
-			"description": "New customers, carts, orders and product changes are sent to Omnisend as they happen.",
-			"image_src": "assets/images/2-realtime-sync.png"
-		},
-		{
-			"id": "setup",
-			"title": "Connected in a few minutes",
-			"description": "Paste your Omnisend API key and store URL, then turn on Enable Integration to start syncing.",
-			"image_src": "assets/images/3-setup.png"
-		},
-		{
-			"id": "stop-and-resume",
-			"title": "Stop any time, resume where you left off",
-			"description": "Each sync shows how many records were sent. While the page is open, Resume continues from the next batch.",
-			"image_src": "assets/images/4-stop-and-resume.png"
+			"id": "settings",
+			"title": "Connect with one key",
+			"description": "Paste your Omnisend API key, add your store URL and turn it on. Changes in your store are then sent on their own.",
+			"image_src": "assets/images/4-settings.png"
 		}
 	],
 	"frontend": {
