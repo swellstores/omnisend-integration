@@ -1,3 +1,117 @@
-body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: #17212b; background: #fafafa; }
-button { padding: 0.6rem 1rem; cursor: pointer; }
-a { color: #245bc4; }
+/* The Swell dashboard's look for plain elements. The --swell-dashboard-* variables are its theme:
+   /.swell/ui/v1/dashboard.css has the standard one, and public/dashboard-theme.js sets the one it shows.
+   This file is the same in Swell's Algolia, Cropster, Omnisend and Restore orders apps. */
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 13px/1.5 var(--swell-dashboard-font);
+  color: var(--swell-dashboard-text);
+  background: var(--swell-dashboard-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin: 0 auto; padding: 24px 28px 64px; }
+h1, h2, p, dl, dd, fieldset { margin: 0; }
+h1 { font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+h1 + p { margin-top: 4px; color: var(--swell-dashboard-text-secondary); }
+:focus-visible { outline: 2px solid var(--swell-dashboard-accent); outline-offset: 2px; }
+
+.card {
+  background: var(--swell-dashboard-surface);
+  border: 1px solid var(--swell-dashboard-border);
+  border-radius: var(--swell-dashboard-radius-lg);
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--swell-dashboard-text);
+  background: var(--swell-dashboard-raised);
+  border: 1px solid var(--swell-dashboard-border-strong);
+  border-radius: var(--swell-dashboard-radius);
+  cursor: pointer;
+}
+button:hover { background: color-mix(in srgb, var(--swell-dashboard-raised), var(--swell-dashboard-text) 5%); }
+button.primary {
+  color: var(--swell-dashboard-accent-ink);
+  background: var(--swell-dashboard-accent-fill, var(--swell-dashboard-accent));
+  border-color: transparent;
+}
+button.primary:hover { background: var(--swell-dashboard-accent-fill-hover, var(--swell-dashboard-accent-strong)); }
+button:is(:disabled, [aria-disabled='true']) { opacity: 0.4; cursor: default; }
+
+.label { color: var(--swell-dashboard-text-secondary); font-size: 12.5px; font-weight: 500; }
+input[type='date'], select {
+  height: 34px;
+  padding: 0 10px;
+  font: inherit;
+  color: var(--swell-dashboard-text);
+  background: var(--swell-dashboard-field);
+  border: 1px solid var(--swell-dashboard-border-strong);
+  border-radius: var(--swell-dashboard-radius);
+}
+input[type='date']:focus, select:focus {
+  outline: none;
+  border-color: var(--swell-dashboard-accent);
+  box-shadow: 0 0 0 3px var(--swell-dashboard-accent-soft);
+}
+:is(input, select):disabled { opacity: 0.6; }
+
+/* What a status says keeps its color, dark or light enough to read on its tint */
+.badge {
+  --tone: var(--swell-dashboard-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--tone) 75%, var(--swell-dashboard-text));
+  background: var(--swell-dashboard-raised);
+  border: 1px solid var(--swell-dashboard-border);
+  border-radius: 999px;
+}
+.badge.accent { --tone: var(--swell-dashboard-accent); background: var(--swell-dashboard-accent-soft); border-color: transparent; }
+.badge.success { --tone: var(--swell-dashboard-success); background: var(--swell-dashboard-success-soft); border-color: transparent; }
+.badge.warning { --tone: var(--swell-dashboard-warning); background: var(--swell-dashboard-warning-soft); border-color: transparent; }
+.badge.danger { --tone: var(--swell-dashboard-danger); background: var(--swell-dashboard-danger-soft); border-color: transparent; }
+
+.bar { height: 6px; overflow: hidden; background: var(--swell-dashboard-raised); border-radius: 999px; }
+.bar span { display: block; height: 100%; background: var(--swell-dashboard-accent); border-radius: inherit; transition: width 0.3s ease; }
+
+.notice {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  overflow-wrap: anywhere;
+  background: var(--swell-dashboard-raised);
+  border: 1px solid var(--swell-dashboard-border-strong);
+  border-radius: var(--swell-dashboard-radius-lg);
+}
+.notice.warning { background: var(--swell-dashboard-warning-soft); border-color: color-mix(in srgb, var(--swell-dashboard-warning) 35%, transparent); }
+.notice.danger { background: var(--swell-dashboard-danger-soft); border-color: color-mix(in srgb, var(--swell-dashboard-danger) 35%, transparent); }
+summary { width: max-content; max-width: 100%; color: var(--swell-dashboard-text-secondary); font-weight: 500; cursor: pointer; }
+pre {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font: 12px/1.55 var(--swell-dashboard-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--swell-dashboard-field);
+  border: 1px solid var(--swell-dashboard-border);
+  border-radius: var(--swell-dashboard-radius);
+}
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  main { padding: 16px 16px 48px; }
+}

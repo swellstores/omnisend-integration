@@ -2,7 +2,9 @@
 
 The managed frontend of the Omnisend Swell app: the **Omnisend sync** page in the Swell dashboard sidebar. See the [app README](../README.md) for features, settings, setup and limits.
 
-- `src/InitialSync.tsx`: the sync page. Shared options (all records or only those created on or after a date, and the page size) apply to every sync. Contacts, Products and Orders each have their own row: it calls the Worker page by page, shows progress, supports stop and resume, and shows error details.
+- `src/App.tsx`: what the sync page syncs, in this app's words, and the page sizes.
+- `src/Sync.tsx`: the sync page, the same file as in the Algolia and Cropster apps. Shared options (everything or only what was created on or after a date, and the page size) apply to every sync. Contacts, Products and Orders each have their own row: it calls the Worker page by page, shows progress, supports stop and resume, and shows error details.
+- `src/index.css`, `public/dashboard-theme.js`: the Swell dashboard's look, and its theme: light or dark, its colors, corners and fonts.
 - `worker/index.ts`: routes `/app-api/*` requests; everything else is served from the built assets.
 - `worker/swell-server.ts`: `POST /app-api/admin/sync` validates the staff session and same-origin JSON request, then syncs one page of `contacts`, `products` or `orders` with `syncEntityPage` from `../functions/lib/sync.ts`. `GET /app-api/context` returns public store context.
 

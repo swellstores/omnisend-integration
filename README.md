@@ -61,11 +61,11 @@ The **Omnisend sync** item in the dashboard sidebar opens the app frontend (`fro
 existing data to Omnisend. Run it once after installing, otherwise Omnisend rejects events for records it does not
 know yet.
 
-- **Shared options** for every sync: all records, or only records created on or after a date; and the page size
-  (10, 100, 200, 500 or 1000 records).
-- **One row per entity** – Contacts, Products and Orders – each with its own **Sync**, **Stop** and
-  **Resume from page N** buttons, a progress bar, the number of records sent, and error details if a page fails.
-  Sync contacts and products before orders.
+- **Shared options** for every sync: **Everything**, or only what was **Created since a date**; and the **Records per
+  request** (10, 100, 200, 500 or 1000).
+- **One row per entity** – Contacts, Products and Orders – each with a button that syncs, stops, resumes or syncs
+  again, a progress bar, the number of records sent, and error details if a page fails. A stopped or failed sync can
+  also **Start over**. Sync contacts and products before orders.
 - The page calls the app Worker one page at a time (`POST /app-api/admin/sync`). Each call reads one page from Swell
   (sorted by creation date so pages stay stable) and sends it to Omnisend as one batch, so no request runs long.
   Contacts pages also store `omnisend_email` on the accounts in a single Swell batch request.
@@ -145,7 +145,7 @@ Configured in the app settings (`settings/omnisend.json`), under **Apps → Omni
 
 - **Duplicate events** if the native Swell Omnisend integration is enabled at the same time.
 - **Keep the sync page open** – the sync runs in the browser page by page; closing the page stops it. Use
-  **Resume from page N** to continue where it stopped.
+  **Resume** to continue where it stopped.
 - **Omnisend processes batches asynchronously** – a page counts as sent once Omnisend accepts the batch; Omnisend may
   still reject individual records later. Check batch results in Omnisend.
 - **Full sync without `entity` runs in one request** – it pages through all accounts (100 per page), products and
